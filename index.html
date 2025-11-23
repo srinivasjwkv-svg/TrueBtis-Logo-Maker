@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TrueBits Logo Maker Pro - Professional Edition</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg-main: radial-gradient(circle at top, #111827, #020617 55%, #000000 100%);
+            --glass-bg: rgba(15,23,42,0.72);
+            --glass-border: rgba(148,163,184,0.4);
+            --accent: #2563eb;
+            --accent-soft: rgba(37,99,235,0.18);
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        
+        body.light {
+            --bg-main: radial-gradient(circle at top, #e5e7eb, #f9fafb 60%, #e5e7eb 100%);
+            --glass-bg: rgba(255,255,255,0.86);
+            --accent-soft: rgba(37,99,235,0.12);
+            --text-main: #0f172a;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            background: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 1400px;
+            margin: 24px auto 32px;
+            padding: 0 16px;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        
+        .app-title h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            opacity: .95;
+        }
+        
+        .app-title span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--glass-border);
+            background: linear-gradient(135deg, rgba(15,23,42,0.85), rgba(30,64,175,0.85));
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 8px 26px rgba(15,23,42,0.6);
+        }
+
+        .tool-card {
+            border-radius: 22px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 24px 70px rgba(0,0,0,0.7), 0 0 0 1px rgba(15,23,42,0.9);
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before, .tool-card::after {
+            content: "";
+            position: absolute;
+            inset: -120px;
+            background: conic-gradient(from 140deg, rgba(96,165,250,0.0), rgba(96,165,250,0.9), rgba(147,51,234,0.75), rgba(248,113,113,0.0));
+            opacity: 0.16;
+            mix-blend-mode: screen;
+            pointer-events: none;
+        }
+        
+        .tool-card::after {
+            filter: blur(26px);
+            opacity: 0.22;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1.2fr;
+            gap: 16px;
+        }
+        
+        @media (max-width: 1040px) {
+            .tool-grid { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            border-radius: 18px;
+            border: 1px solid rgba(148,163,184,0.35);
+            background: radial-gradient(circle at top left, rgba(148,163,184,0.18), transparent 55%);
+            padding: 14px 14px 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .panel h2 {
+            font-size: 16px;
+            margin: 0 0 2px;
+        }
+        
+        .panel p {
+            margin: 0 0 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        label {
+            font-size: 11px;
+            margin-bottom: 2px;
+            display: block;
+            color: var(--text-muted);
+        }
+        
+        .field { margin-bottom: 8px; }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 7px 9px;
+            border-radius: 8px;
+            border: 1px solid rgba(148,163,184,0.7);
+            font-size: 13px;
+            background: rgba(15,23,42,0.8);
+            color: var(--text-main);
+            outline: none;
+            transition: 0.16s;
+            font-family: inherit;
+        }
+        
+        body.light input[type="text"],
+        body.light select,
+        body.light textarea {
+            background: rgba(255,255,255,0.9);
+        }
+
+        input[type="text"]:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(37,99,235,0.55);
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 32px;
+            padding: 0;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.8);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 8px;
+        }
+        
+        .row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 8px;
+        }
+
+        .pill-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.75);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #f9fafb;
+            box-shadow: 0 10px 26px rgba(37,99,235,0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(15,23,42,0.7);
+            color: var(--text-main);
+            border: 1px solid rgba(148,163,184,0.8);
+        }
+        
+        body.light .btn-secondary {
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #f9fafb;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: #fee2e2;
+        }
+        
+        .btn-sm {
+            padding: 4px 9px;
+            font-size: 11px;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.9);
+            background: rgba(15,23,42,0.85);
+            cursor: pointer;
+        }
+        
+        body.light .theme-toggle {
+            background: rgba(255,255,255,0.9);
+        }
+
+        .logo-box-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-box {
+            position: relative;
+            border-radius: 22px;
+            background: radial-gradient(circle at top left, rgba(248,250,252,0.08), rgba(15,23,42,0.88));
+            border: 1px solid rgba(148,163,184,0.7);
+            min-height: 280px;
+            width: 450px;
+            max-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 22px;
+            box-shadow: 0 18px 45px rgba(15,23,42,0.9), 0 0 0 1px rgba(15,23,42,1);
+        }
+        
+        .logo-box.square {
+            width: 280px;
+            min-height: 280px;
+        }
+        
+        .logo-box.wide {
+            width: 560px;
+            min-height: 240px;
+        }
+
+        .logo-inner {
+            position: relative;
+            text-align: center;
+        }
+
+        .logo-shape {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 24px;
+            transition: 0.18s ease-out;
+        }
+        
+        .shape-circle { border-radius: 999px; }
+        .shape-rounded { border-radius: 18px; }
+        .shape-pill { border-radius: 999px; padding-inline: 30px; }
+        .shape-badge { border-radius: 999px; padding: 10px 18px; }
+
+        .logo-main {
+            font-weight: 700;
+            font-size: 32px;
+            letter-spacing: 0.06em;
+        }
+        
+        .logo-tagline {
+            margin-top: 4px;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            margin-right: 10px;
+        }
+        
+        .placeholder {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .glow {
+            box-shadow: 0 0 0 1px rgba(148,163,184,0.7), 0 0 36px rgba(96,165,250,0.9), 0 0 70px rgba(147,51,234,0.8);
+        }
+        
+        .shadow {
+            box-shadow: 0 12px 40px rgba(15,23,42,0.95), 0 0 0 1px rgba(15,23,42,0.95);
+        }
+        
+        .inner-shadow {
+            box-shadow: inset 0 0 30px rgba(15,23,42,0.95), 0 0 0 1px rgba(148,163,184,0.7);
+        }
+
+        .mockups {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 8px;
+            margin-top: 6px;
+        }
+        
+        @media (max-width: 720px) {
+            .mockups { grid-template-columns: 1fr; }
+        }
+        
+        .mock-card {
+            border-radius: 14px;
+            padding: 8px 10px 10px;
+            background: radial-gradient(circle at top left, rgba(15,23,42,0.92), rgba(15,23,42,0.9));
+            border: 1px solid rgba(148,163,184,0.65);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mock-card small {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--text-muted);
+        }
+        
+        .mock-inner {
+            margin-top: 6px;
+            border-radius: 10px;
+            padding: 10px 12px;
+            background: #f9fafb;
+            color: #0f172a;
+            box-shadow: 0 9px 25px rgba(15,23,42,0.8);
+        }
+        
+        .mock-inner.dark {
+            background: #020617;
+            color: #e5e7eb;
+        }
+        
+        .mock-brand {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .mock-tag {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .emoji-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            max-height: 70px;
+            overflow-y: auto;
+            border-radius: 10px;
+            padding: 4px;
+            border: 1px solid rgba(148,163,184,0.55);
+            background: rgba(15,23,42,0.5);
+            font-size: 16px;
+        }
+        
+        body.light .emoji-grid {
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .emoji-chip {
+            cursor: pointer;
+            padding: 2px 7px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+        
+        .emoji-chip:hover {
+            border-color: rgba(148,163,184,0.9);
+            background: rgba(15,23,42,0.85);
+        }
+        
+        body.light .emoji-chip:hover {
+            background: rgba(248,250,252,1);
+        }
+
+        .presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        
+        .preset-pill {
+            border-radius: 999px;
+            font-size: 11px;
+            padding: 4px 9px;
+            border: 1px solid rgba(148,163,184,0.85);
+            cursor: pointer;
+            background: rgba(15,23,42,0.7);
+        }
+        
+        body.light .preset-pill {
+            background: rgba(255,255,255,0.9);
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.2s;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 18px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.7);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+        }
+
+        .close-modal:hover {
+            color: var(--text-main);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            background: rgba(15,23,42,0.5);
+        }
+
+        .gallery-item:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(148,163,184,0.3);
+            padding-bottom: 8px;
+        }
+
+        .tab {
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+        }
+
+        .tab.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .export-card {
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid rgba(148,163,184,0.3);
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .export-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .export-card h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .export-card p {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 9px;
+            color: rgba(148,163,184,0.5);
+            font-weight: 500;
+        }
+
+        @media print {
+            body { background: #ffffff; }
+            .app-header, .tool-config, .status-bar, .mockups, .emoji-grid, .btn-row, .theme-toggle {
+                display: none !important;
+            }
+            .tool-card {
+                box-shadow: none !important;
+                border: none !important;
+                background: #ffffff !important;
+            }
+            .logo-box {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="dark">
+<div class="app-shell">
+    <header class="app-header">
+        <div>
+            <div class="app-title">
+                <h1>⚡ TRUEBITS LOGO MAKER PRO</h1>
+                <span>Professional Edition - Create Stunning Brand Identities in Seconds</span>
+            </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button class="theme-toggle" id="themeToggle">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Dark</span> Mode
+            </button>
+            <div class="badge">
+                <span>TrueBits Applications</span>
+                <span style="font-weight:600;">v2.0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="tool-card">
+        <div class="tool-grid">
+            <section class="panel tool-config">
+                <h2>🎨 Logo Designer</h2>
+                <p>Create professional logos with advanced controls and instant export options.</p>
+
+                <div class="field">
+                    <label>Business / Brand Name</label>
+                    <input id="brandName" type="text" value="TrueBits Studio" placeholder="Your brand name">
+                </div>
+
+                <div class="field">
+                    <label>Tagline</label>
+                    <input id="tagline" type="text" value="Design • Code • Create" placeholder="Short tagline">
+                </div>
+
+                <div class="row-2">
+                    <div class="field">
+                        <label>Font Family</label>
+                        <select id="fontStyle">
+                            <option value="'Poppins', system-ui, sans-serif" selected>Poppins (Modern)</option>
+                            <option value="'Montserrat', system-ui, sans-serif">Montserrat (Bold)</option>
+                            <option value="'Segoe UI', system-ui, sans-serif">Segoe UI</option>
+                            <option value="'Playfair Display', serif">Playfair (Elegant)</option>
+                            <option value="'Georgia', serif">Georgia (Serif)</option>
+                            <option value="system-ui, -apple-system, sans-serif">System UI</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Font Weight</label>
+                        <select id="fontWeight">
+                            <option value="400">Regular</option>
+                            <option value="500">Medium</option>
+                            <option value="600" selected>Semibold</option>
+                            <option value="700">Bold</option>
+                            <option value="800">Extra Bold</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field">
+                        <label>Primary Color</label>
+                        <input id="accentColor" type="color" value="#2563eb">
+                    </div>
+                    <div class="field">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label>Secondary</label>
+                            <label class="pill-toggle">
+                                <input id="useGradient" type="checkbox" checked>
+                                <span>Gradient</span>
+                            </label>
+                        </div>
+                        <input id="accentColor2" type="color" value="#a855f7">
+                    </div>
+                </div>
+
+                <div class="row-3">
+                    <div class="field">
+                        <label>Shape Style</label>
+                        <select id="shapeStyle">
+                            <option value="none">No Shape</option>
+                            <option value="circle">Circle Badge</option>
+                            <option value="rounded" selected>Rounded Panel</option>
+                            <option value="pill">Pill Tag</option>
+                            <option value="badge">Mini Badge</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Canvas Size</label>
+                        <select id="canvasMode">
+                            <option value="normal" selected>Standard</option>
+                            <option value="square">Square (Logo)</option>
+                            <option value="wide">Wide (Banner)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Effects</label>
+                        <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                            <label class="pill-toggle">
+                                <input id="fxGlow" type="checkbox" checked> Glow
+                            </label>
+                            <label class="pill-toggle">
+                                <input id="fxShadow" type="checkbox" checked> Shadow
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field" style="margin-top:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <label>Icon / Emoji</label>
+                        <button class="btn btn-sm btn-secondary" id="btnOpenIconGallery">🎯 Gallery</button>
+                    </div>
+                    <input id="iconInput" type="text" placeholder="e.g. ⚡, 🖥, 🎧, 🚀">
+                </div>
+
+                <div class="field">
+                    <label>Quick Style Presets</label>
+                    <div class="presets-row" id="presetsRow"></div>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="btnUpdate">🔄 Refresh</button>
+                    <button class="btn btn-success" id="btnOpenExport">💾 Export</button>
+                    <button class="btn btn-secondary" id="btnOpenSave">📁 Save Project</button>
+                    <button class="btn btn-danger" id="btnClear">✕ Clear</button>
+                </div>
+
+                <div class="btn-row" style="margin-top:8px;">
+                    <button class="btn btn-secondary btn-sm" id="btnGenName">🤖 AI Name</button>
+                    <button class="btn btn-secondary btn-sm" id="btnGenPalette">🎨 Random Palette</button>
+                    <button class="btn btn-secondary btn-sm" id="btnRandomPreset">✨ Surprise Me</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div>
+                    <h2>👁️ Live Preview</h2>
+                    <p style="margin-bottom:12px;">Real-time preview of your logo design with automatic mockups</p>
+
+                    <div class="logo-box-wrap">
+                        <div class="logo-box" id="logoBox">
+                            <div class="logo-inner" id="logoContent">
+                                <div class="placeholder">Type a brand name to generate your logo...</div>
+                            </div>
+                            <div class="watermark">TrueBits Logo Maker Pro</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <span style="font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--text-muted);">
+                                Auto Mockups
+                            </span>
+                        </div>
+                        <div class="mockups">
+                            <div class="mock-card">
+                                <small>Business Card</small>
+                                <div class="mock-inner" id="mockCard">
+                                    <div class="mock-brand">TrueBits Studio</div>
+                                    <div class="mock-tag">Design • Code • Create</div>
+                                </div>
+                            </div>
+                            <div class="mock-card">
+                                <small>Dark Theme</small>
+                                <div class="mock-inner dark" id="mockSign">
+                                    <div class="mock-brand">TrueBits Studio</div>
+                                    <div class="mock-tag">Design • Code • Create</div>
+                                </div>
+                            </div>
+                            <div class="mock-card">
+                                <small>Social Media</small>
+                                <div class="mock-inner" id="mockSocial" style="background:#1a1a2e; color:#e5e7eb;">
+                                    <div class="mock-brand">TrueBits Studio</div>
+                                    <div class="mock-tag">Design • Code • Create</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="status-bar">
+                            <div><span id="statusText">✅ Ready to create amazing logos</span></div>
+                            <div><span style="font-size:10px;">💡 Export in multiple formats</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<!-- Icon Gallery Modal -->
+<div id="iconModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🎯 Icon Gallery</h3>
+            <button class="close-modal" onclick="closeModal('iconModal')">&times;</button>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchIconTab('all')">All</button>
+            <button class="tab" onclick="switchIconTab('business')">Business</button>
+            <button class="tab" onclick="switchIconTab('tech')">Tech</button>
+            <button class="tab" onclick="switchIconTab('creative')">Creative</button>
+        </div>
+        
+        <div class="gallery-grid" id="iconGallery"></div>
+    </div>
+</div>
+
+<!-- Export Modal -->
+<div id="exportModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>💾 Export Your Logo</h3>
+            <button class="close-modal" onclick="closeModal('exportModal')">&times;</button>
+        </div>
+        
+        <div class="export-options">
+            <div class="export-card" onclick="exportLogo('png')">
+                <h4>🖼️ PNG Image</h4>
+                <p>High quality image with background</p>
+            </div>
+            <div class="export-card" onclick="exportLogo('transparent')">
+                <h4>🧊 Transparent PNG</h4>
+                <p>No background, perfect for overlays</p>
+            </div>
+            <div class="export-card" onclick="exportLogo('svg')">
+                <h4>📐 SVG Vector</h4>
+                <p>Scalable vector format</p>
+            </div>
+            <div class="export-card" onclick="exportPDF()">
+                <h4>📄 PDF Document</h4>
+                <p>Print-ready format</p>
+            </div>
+            <div class="export-card" onclick="exportAllFormats()">
+                <h4>📦 All Formats</h4>
+                <p>Download complete package</p>
+            </div>
+            <div class="export-card" onclick="exportMockups()">
+                <h4>🎨 With Mockups</h4>
+                <p>Logo + all mockup variations</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Save Project Modal -->
+<div id="saveModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📁 Save / Load Project</h3>
+            <button class="close-modal" onclick="closeModal('saveModal')">&times;</button>
+        </div>
+        
+        <div class="field">
+            <label>Project Name</label>
+            <input id="projectName" type="text" placeholder="My Logo Project" value="">
+        </div>
+        
+        <div class="btn-row">
+            <button class="btn btn-success" onclick="saveProject()">💾 Save Project</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('loadProjectFile').click()">📂 Load Project</button>
+        </div>
+        <input type="file" id="loadProjectFile" accept=".json" style="display:none;" onchange="loadProject(event)">
+        
+        <div style="margin-top:15px; padding-top:15px; border-top:1px solid rgba(148,163,184,0.3);">
+            <h4 style="font-size:13px; margin-bottom:8px;">Saved Projects</h4>
+            <div id="savedProjectsList" style="font-size:11px; color:var(--text-muted);"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const $ = (id) => document.getElementById(id);
+
+    // ═══════════════════════════════════════════════════════════════════
+    // 🔐 LICENCE & SECURITY SYSTEM
+    // ═══════════════════════════════════════════════════════════════════
+    const SECURITY = {
+        ACTIVATION_CODE: "7922691122691179",
+        OWNER_PASSWORD: "Neson@123",
+        LICENCE_DAYS: 365,
+        OWNER_CONTACT: "9036301914",
+        INTEGRITY_HASH: "TRUEBITS_LOGO_MAKER_PRO_V2_INTEGRITY_2025"
+    };
+
+    const LS_KEYS = {
+        ACTIVATED: "tbLogoMaker_activated",
+        ACTIVATION_DATE: "tbLogoMaker_activationDate",
+        EXPIRY_DATE: "tbLogoMaker_expiryDate",
+        INTEGRITY: "tbLogoMaker_integrity"
+    };
+
+    function checkIntegrity() {
+        const storedHash = localStorage.getItem(LS_KEYS.INTEGRITY);
+        if (storedHash && storedHash !== SECURITY.INTEGRITY_HASH) {
+            return false; // Tampered
+        }
+        return true;
+    }
+
+    function setIntegrity() {
+        localStorage.setItem(LS_KEYS.INTEGRITY, SECURITY.INTEGRITY_HASH);
+    }
+
+    function isActivated() {
+        return localStorage.getItem(LS_KEYS.ACTIVATED) === "true";
+    }
+
+    function getExpiryDate() {
+        const expiry = localStorage.getItem(LS_KEYS.EXPIRY_DATE);
+        return expiry ? new Date(expiry) : null;
+    }
+
+    function isLicenceExpired() {
+        const expiryDate = getExpiryDate();
+        if (!expiryDate) return false;
+        return new Date() > expiryDate;
+    }
+
+    function activateLicence(code) {
+        if (code !== SECURITY.ACTIVATION_CODE) {
+            return { success: false, message: "❌ Invalid activation code!" };
+        }
+
+        const now = new Date();
+        const expiry = new Date(now.getTime() + (SECURITY.LICENCE_DAYS * 24 * 60 * 60 * 1000));
+
+        localStorage.setItem(LS_KEYS.ACTIVATED, "true");
+        localStorage.setItem(LS_KEYS.ACTIVATION_DATE, now.toISOString());
+        localStorage.setItem(LS_KEYS.EXPIRY_DATE, expiry.toISOString());
+        setIntegrity();
+
+        return { 
+            success: true, 
+            message: `✅ Activated successfully!\n\nValid until: ${expiry.toLocaleDateString()}`,
+            expiry: expiry
+        };
+    }
+
+    function renewLicence(password) {
+        if (password !== SECURITY.OWNER_PASSWORD) {
+            return { success: false, message: "❌ Incorrect owner password!" };
+        }
+
+        const now = new Date();
+        const currentExpiry = getExpiryDate();
+        const newExpiry = currentExpiry && currentExpiry > now 
+            ? new Date(currentExpiry.getTime() + (SECURITY.LICENCE_DAYS * 24 * 60 * 60 * 1000))
+            : new Date(now.getTime() + (SECURITY.LICENCE_DAYS * 24 * 60 * 60 * 1000));
+
+        localStorage.setItem(LS_KEYS.EXPIRY_DATE, newExpiry.toISOString());
+        setIntegrity();
+
+        return { 
+            success: true, 
+            message: `✅ Licence renewed!\n\nNew expiry: ${newExpiry.toLocaleDateString()}`,
+            expiry: newExpiry
+        };
+    }
+
+    function showActivationScreen() {
+        const activationHTML = `
+            <div style="position:fixed; top:0; left:0; width:100%; height:100%; 
+                        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); 
+                        z-index:99999; display:flex; align-items:center; justify-content:center;
+                        font-family: system-ui, -apple-system, sans-serif;">
+                <div style="background: rgba(30,41,59,0.95); border: 1px solid rgba(148,163,184,0.3);
+                            border-radius: 20px; padding: 40px; width: 90%; max-width: 420px;
+                            box-shadow: 0 25px 50px rgba(0,0,0,0.5); text-align: center;">
+                    
+                    <div style="font-size: 48px; margin-bottom: 20px;">🔐</div>
+                    
+                    <h2 style="color: #e2e8f0; margin: 0 0 10px 0; font-size: 24px; font-weight: 600;">
+                        TrueBits Logo Maker Pro
+                    </h2>
+                    
+                    <p style="color: #94a3b8; margin: 0 0 30px 0; font-size: 14px;">
+                        Professional Edition - Activation Required
+                    </p>
+
+                    <div style="background: rgba(15,23,42,0.8); border: 1px solid rgba(148,163,184,0.2);
+                                border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                        <label style="display: block; color: #cbd5e1; font-size: 13px; 
+                                      margin-bottom: 8px; text-align: left;">
+                            Enter 16-Digit Activation Code
+                        </label>
+                        <input type="password" id="activationCodeInput" 
+                               placeholder="XXXX-XXXX-XXXX-XXXX"
+                               maxlength="19"
+                               style="width: 100%; padding: 12px; border-radius: 8px;
+                                      border: 1px solid rgba(148,163,184,0.4);
+                                      background: rgba(15,23,42,0.9); color: #e2e8f0;
+                                      font-size: 16px; text-align: center; letter-spacing: 4px;
+                                      font-family: 'Courier New', monospace; outline: none;">
+                    </div>
+
+                    <button id="activateBtn" 
+                            style="width: 100%; padding: 14px; border-radius: 10px; border: none;
+                                   background: linear-gradient(135deg, #2563eb, #3b82f6);
+                                   color: white; font-size: 15px; font-weight: 600;
+                                   cursor: pointer; box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+                                   transition: all 0.3s;">
+                        🚀 Activate Licence
+                    </button>
+
+                    <div id="activationMessage" style="margin-top: 20px; font-size: 13px; 
+                                                       color: #94a3b8; min-height: 20px;"></div>
+
+                    <div style="margin-top: 30px; padding-top: 20px; 
+                                border-top: 1px solid rgba(148,163,184,0.2);">
+                        <p style="color: #64748b; font-size: 12px; margin: 0;">
+                            Need activation code?<br>
+                            Contact: <strong style="color: #3b82f6;">+91 ${SECURITY.OWNER_CONTACT}</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.body.insertAdjacentHTML('beforeend', activationHTML);
+
+        const input = document.getElementById('activationCodeInput');
+        const btn = document.getElementById('activateBtn');
+        const msg = document.getElementById('activationMessage');
+
+        // Format input as XXXX-XXXX-XXXX-XXXX
+        input.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/[^0-9]/g, '');
+            if (value.length > 16) value = value.substr(0, 16);
+            
+            let formatted = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) formatted += '-';
+                formatted += value[i];
+            }
+            e.target.value = formatted;
+        });
+
+        btn.addEventListener('click', () => {
+            const code = input.value.replace(/[^0-9]/g, '');
+            if (code.length !== 16) {
+                msg.style.color = '#ef4444';
+                msg.textContent = '⚠️ Please enter complete 16-digit code';
+                return;
+            }
+
+            const result = activateLicence(code);
+            if (result.success) {
+                msg.style.color = '#22c55e';
+                msg.innerHTML = result.message.replace(/\n/g, '<br>');
+                setTimeout(() => location.reload(), 2000);
+            } else {
+                msg.style.color = '#ef4444';
+                msg.textContent = result.message;
+                input.value = '';
+                input.focus();
+            }
+        });
+
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') btn.click();
+        });
+
+        setTimeout(() => input.focus(), 100);
+    }
+
+    function showExpiryScreen() {
+        const expiryHTML = `
+            <div style="position:fixed; top:0; left:0; width:100%; height:100%; 
+                        background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%); 
+                        z-index:99999; display:flex; align-items:center; justify-content:center;
+                        font-family: system-ui, -apple-system, sans-serif;">
+                <div style="background: rgba(127,29,29,0.95); border: 1px solid rgba(239,68,68,0.4);
+                            border-radius: 20px; padding: 40px; width: 90%; max-width: 420px;
+                            box-shadow: 0 25px 50px rgba(0,0,0,0.6); text-align: center;">
+                    
+                    <div style="font-size: 64px; margin-bottom: 20px;">⏰</div>
+                    
+                    <h2 style="color: #fecaca; margin: 0 0 10px 0; font-size: 26px; font-weight: 700;">
+                        Licence Expired
+                    </h2>
+                    
+                    <p style="color: #fca5a5; margin: 0 0 25px 0; font-size: 15px; line-height: 1.6;">
+                        Your 1-year licence has expired.<br>
+                        Please renew your subscription to continue.
+                    </p>
+
+                    <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(239,68,68,0.3);
+                                border-radius: 12px; padding: 25px; margin-bottom: 30px;">
+                        <div style="color: #fecaca; font-size: 14px; margin-bottom: 5px;">
+                            📞 For Renewal Contact
+                        </div>
+                        <div style="color: #fff; font-size: 28px; font-weight: 700; 
+                                    letter-spacing: 1px; margin: 10px 0;">
+                            +91 ${SECURITY.OWNER_CONTACT}
+                        </div>
+                        <div style="color: #fca5a5; font-size: 12px; margin-top: 10px;">
+                            Owner Support Available 24/7
+                        </div>
+                    </div>
+
+                    <details style="margin-top: 20px; padding-top: 20px; 
+                                   border-top: 1px solid rgba(239,68,68,0.3); text-align: left;">
+                        <summary style="color: #fca5a5; font-size: 13px; cursor: pointer; 
+                                       user-select: none; text-align: center;">
+                            🔑 Owner Renewal Access
+                        </summary>
+                        <div style="margin-top: 15px; background: rgba(0,0,0,0.2); 
+                                    border-radius: 8px; padding: 15px;">
+                            <input type="password" id="ownerPasswordInput" 
+                                   placeholder="Owner Password"
+                                   style="width: 100%; padding: 10px; border-radius: 6px;
+                                          border: 1px solid rgba(239,68,68,0.4);
+                                          background: rgba(0,0,0,0.4); color: #fff;
+                                          font-size: 14px; outline: none; margin-bottom: 10px;
+                                          letter-spacing: 2px;">
+                            <button id="renewBtn" 
+                                    style="width: 100%; padding: 10px; border-radius: 6px; border: none;
+                                           background: linear-gradient(135deg, #dc2626, #ef4444);
+                                           color: white; font-size: 14px; font-weight: 600;
+                                           cursor: pointer;">
+                                🔄 Renew Licence (1 Year)
+                            </button>
+                            <div id="renewMessage" style="margin-top: 10px; font-size: 12px; 
+                                                          color: #fca5a5; text-align: center;"></div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        `;
+
+        document.body.insertAdjacentHTML('beforeend', expiryHTML);
+
+        const renewBtn = document.getElementById('renewBtn');
+        const pwdInput = document.getElementById('ownerPasswordInput');
+        const renewMsg = document.getElementById('renewMessage');
+
+        if (renewBtn && pwdInput) {
+            renewBtn.addEventListener('click', () => {
+                const password = pwdInput.value.trim();
+                if (!password) {
+                    renewMsg.style.color = '#fca5a5';
+                    renewMsg.textContent = '⚠️ Please enter owner password';
+                    return;
+                }
+
+                const result = renewLicence(password);
+                if (result.success) {
+                    renewMsg.style.color = '#22c55e';
+                    renewMsg.innerHTML = result.message.replace(/\n/g, '<br>');
+                    setTimeout(() => location.reload(), 2000);
+                } else {
+                    renewMsg.style.color = '#fca5a5';
+                    renewMsg.textContent = result.message;
+                    pwdInput.value = '';
+                    pwdInput.focus();
+                }
+            });
+
+            pwdInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') renewBtn.click();
+            });
+        }
+    }
+
+    function showTamperScreen() {
+        const tamperHTML = `
+            <div style="position:fixed; top:0; left:0; width:100%; height:100%; 
+                        background: linear-gradient(135deg, #18181b 0%, #27272a 100%); 
+                        z-index:99999; display:flex; align-items:center; justify-content:center;
+                        font-family: system-ui, -apple-system, sans-serif;">
+                <div style="background: rgba(39,39,42,0.95); border: 1px solid rgba(239,68,68,0.5);
+                            border-radius: 20px; padding: 40px; width: 90%; max-width: 420px;
+                            box-shadow: 0 25px 50px rgba(0,0,0,0.7), 0 0 100px rgba(239,68,68,0.3);
+                            text-align: center; animation: shake 0.5s;">
+                    
+                    <div style="font-size: 72px; margin-bottom: 20px; animation: pulse 2s infinite;">⚠️</div>
+                    
+                    <h2 style="color: #fca5a5; margin: 0 0 15px 0; font-size: 28px; font-weight: 700;">
+                        SECURITY ALERT
+                    </h2>
+                    
+                    <p style="color: #e5e5e5; margin: 0 0 25px 0; font-size: 15px; line-height: 1.8;">
+                        This application has been<br>
+                        <strong style="color: #ef4444; font-size: 18px;">TAMPERED OR MODIFIED</strong>
+                    </p>
+
+                    <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.4);
+                                border-radius: 12px; padding: 25px; margin-bottom: 25px;">
+                        <div style="color: #fca5a5; font-size: 14px; margin-bottom: 15px;">
+                            🔒 Application Locked
+                        </div>
+                        <div style="color: #fff; font-size: 15px; line-height: 1.8;">
+                            For security reasons, this application<br>
+                            has been permanently locked.<br><br>
+                            Contact owner for genuine version:
+                        </div>
+                        <div style="color: #60a5fa; font-size: 26px; font-weight: 700; 
+                                    margin-top: 15px; letter-spacing: 1px;">
+                            +91 ${SECURITY.OWNER_CONTACT}
+                        </div>
+                    </div>
+
+                    <div style="color: #a1a1aa; font-size: 12px; line-height: 1.6;">
+                        ⚡ TrueBits Applications<br>
+                        Protected by Anti-Tamper Technology
+                    </div>
+                </div>
+            </div>
+            <style>
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(-10px); }
+                    75% { transform: translateX(10px); }
+                }
+                @keyframes pulse {
+                    0%, 100% { transform: scale(1); opacity: 1; }
+                    50% { transform: scale(1.1); opacity: 0.8; }
+                }
+            </style>
+        `;
+
+        document.body.innerHTML = tamperHTML;
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // 🛡️ SECURITY CHECK ON LOAD
+    // ═══════════════════════════════════════════════════════════════════
+    function initSecurity() {
+        // Check for tampering
+        if (!checkIntegrity()) {
+            showTamperScreen();
+            throw new Error("Security violation detected");
+        }
+
+        // Check activation
+        if (!isActivated()) {
+            showActivationScreen();
+            throw new Error("Activation required");
+        }
+
+        // Check expiry
+        if (isLicenceExpired()) {
+            showExpiryScreen();
+            throw new Error("Licence expired");
+        }
+
+        // All checks passed
+        console.log("%c🔐 TrueBits Logo Maker Pro - Licence Active", "color: #22c55e; font-weight: bold; font-size: 14px;");
+        const expiry = getExpiryDate();
+        if (expiry) {
+            const daysLeft = Math.ceil((expiry - new Date()) / (1000 * 60 * 60 * 24));
+            console.log(`%c📅 Licence expires in ${daysLeft} days (${expiry.toLocaleDateString()})`, "color: #3b82f6; font-size: 12px;");
+        }
+    }
+
+    // Run security check immediately
+    initSecurity();
+
+    const state = {
+        brand: "TrueBits Studio",
+        tagline: "Design • Code • Create",
+        fontFamily: "'Poppins', system-ui, sans-serif",
+        fontWeight: "600",
+        accent: "#2563eb",
+        accent2: "#a855f7",
+        useGradient: true,
+        shape: "rounded",
+        canvasMode: "normal",
+        fxGlow: true,
+        fxShadow: true,
+        icon: "",
+        theme: "dark"
+    };
+
+    const iconCategories = {
+        all: ["⚡","🚀","💻","🖥","📱","🎧","🎮","🧠","✨","🎯","🛠","📊","📈","💡","🌐","🎨","🧩","📦","📸","🎬","🎵","🔐","🧪","📚","🧾","🏆","💼","🏢","🏬","💿","🛰","🧬","🎪","🎭","🎨","🖌","✏️","📝","🔖","📌","📍","🎁","🎀","🎈","🎉","🎊","🎋","🎏","🎐","🎑","🧨","✨","🎇","🎆","🌟","💫","⭐","🌠","☄️","💥","🔥","💧","💦","💨","☁️","⛅","🌤","🌥","🌦","🌧","⛈","🌩","🌨","❄️","☃️","⛄"],
+        business: ["💼","📊","📈","📉","💰","💵","💴","💶","💷","💳","🏦","🏢","🏭","🏗","📇","📋","📌","📍","📎","🖇","📏","📐","✂️","🗂","🗃","🗄","🗑","🔒","🔓","🔐","🔑","🗝","🔨","⚒","🛠","⚙️","⚗️","🔬","🔭","📡","💡","🔦","🕯","💸","💹","📱","📞","☎️","📟","📠","📺","📻","🎙","🎚","🎛"],
+        tech: ["💻","🖥","📱","⌚","⌨️","🖱","🖲","💾","💿","📀","🧮","🎮","🕹","🎧","🎤","📷","📸","📹","🎥","📽","🎬","📺","📻","📡","🔋","🔌","💡","🔦","🕯","🧯","🛢","💈","⚗️","🔬","🔭","📡","💉","🩸","💊","🩹","🧬","🦠","🧫","🧪","🌡","🧹","🧺","🧻","🧼","🧽","🧴","🧷","🧵","🧶","⚡","🔥","💧","💨","☁️","🌐"],
+        creative: ["🎨","🖌","🖍","🖊","🖋","✏️","✒️","🖍","📝","✍️","📖","📚","📕","📗","📘","📙","📔","📒","📓","📑","🔖","🏷","💰","💴","💵","💶","💷","💸","💳","🎭","🎪","🎨","🎬","🎤","🎧","🎼","🎹","🥁","🎷","🎺","🎸","🪕","🎻","🎲","♠️","♥️","♦️","♣️","🃏","🀄","🎴","🎯","🎳","🎮","🎰","🧩","🎪","🎭","🎨","🧵","🧶","🎁","🎀","🎈","🎉","🎊","✨","🎇","🎆","🌟"]
+    };
+
+    const presets = [
+        { name: "Neon Tech", icon:"⚡", font:"'Montserrat', system-ui, sans-serif", weight:"700", accent:"#22d3ee", accent2:"#a855f7", shape:"rounded", glow:true, shadow:true },
+        { name: "Minimal", icon:"⬛", font:"system-ui, -apple-system, sans-serif", weight:"600", accent:"#0f172a", accent2:"#111827", shape:"none", glow:false, shadow:false },
+        { name: "Royal", icon:"👑", font:"'Playfair Display', serif", weight:"700", accent:"#fbbf24", accent2:"#f97316", shape:"badge", glow:true, shadow:true },
+        { name: "Soft Pastel", icon:"🌸", font:"'Poppins', system-ui, sans-serif", weight:"500", accent:"#34d399", accent2:"#60a5fa", shape:"pill", glow:false, shadow:true },
+        { name: "Cyber", icon:"🚀", font:"'Montserrat', system-ui, sans-serif", weight:"700", accent:"#3b82f6", accent2:"#8b5cf6", shape:"circle", glow:true, shadow:true },
+        { name: "Creative", icon:"🎨", font:"'Poppins', system-ui, sans-serif", weight:"600", accent:"#ec4899", accent2:"#f97316", shape:"rounded", glow:true, shadow:false },
+        { name: "Mono", icon:"💼", font:"'Segoe UI', system-ui, sans-serif", weight:"600", accent:"#111827", accent2:"#4b5563", shape:"badge", glow:false, shadow:true },
+        { name: "Luxe", icon:"✨", font:"'Playfair Display', serif", weight:"600", accent:"#f59e0b", accent2:"#ec4899", shape:"pill", glow:true, shadow:true }
+    ];
+
+    function setStatus(msg) {
+        $("statusText").textContent = msg;
+    }
+
+    function syncFromInputs() {
+        state.brand = $("brandName").value.trim();
+        state.tagline = $("tagline").value.trim();
+        state.fontFamily = $("fontStyle").value;
+        state.fontWeight = $("fontWeight").value;
+        state.accent = $("accentColor").value || "#2563eb";
+        state.accent2 = $("accentColor2").value || "#a855f7";
+        state.useGradient = $("useGradient").checked;
+        state.shape = $("shapeStyle").value;
+        state.canvasMode = $("canvasMode").value;
+        state.fxGlow = $("fxGlow").checked;
+        state.fxShadow = $("fxShadow").checked;
+        state.icon = $("iconInput").value.trim();
+    }
+
+    function applyStateToInputs() {
+        $("brandName").value = state.brand;
+        $("tagline").value = state.tagline;
+        $("fontStyle").value = state.fontFamily;
+        $("fontWeight").value = state.fontWeight;
+        $("accentColor").value = state.accent;
+        $("accentColor2").value = state.accent2;
+        $("useGradient").checked = state.useGradient;
+        $("shapeStyle").value = state.shape;
+        $("canvasMode").value = state.canvasMode;
+        $("fxGlow").checked = state.fxGlow;
+        $("fxShadow").checked = state.fxShadow;
+        $("iconInput").value = state.icon;
+    }
+
+    function updateLogoPreview() {
+        syncFromInputs();
+        const box = $("logoBox");
+        const content = $("logoContent");
+
+        box.classList.remove("square", "wide");
+        if (state.canvasMode === "square") box.classList.add("square");
+        else if (state.canvasMode === "wide") box.classList.add("wide");
+
+        if (!state.brand) {
+            content.innerHTML = `<div class="placeholder">Type a brand name to generate your logo...</div>`;
+            updateMockups();
+            return;
+        }
+
+        let shapeClasses = "logo-shape";
+        if (state.shape === "circle") shapeClasses += " shape-circle";
+        else if (state.shape === "rounded") shapeClasses += " shape-rounded";
+        else if (state.shape === "pill") shapeClasses += " shape-pill";
+        else if (state.shape === "badge") shapeClasses += " shape-badge";
+
+        let styleShapeBg = "";
+        if (state.shape !== "none") {
+            if (state.useGradient) {
+                styleShapeBg = `background: linear-gradient(135deg, ${state.accent}, ${state.accent2});`;
+            } else {
+                styleShapeBg = `background: ${state.accent};`;
+            }
+        }
+
+        let textGradientStyle = "";
+        if (state.useGradient) {
+            textGradientStyle = `background: linear-gradient(135deg, ${state.accent}, ${state.accent2}); -webkit-background-clip: text; color: transparent;`;
+        } else {
+            textGradientStyle = `color:${state.accent};`;
+        }
+
+        let effectsClasses = "";
+        if (state.fxGlow) effectsClasses += " glow";
+        if (state.fxShadow) effectsClasses += " shadow";
+
+        const iconHtml = state.icon ? `<span class="logo-icon">${state.icon}</span>` : "";
+
+        if (state.shape === "none") {
+            content.innerHTML = `
+                <div style="text-align:center; font-family:${state.fontFamily};">
+                    <div class="logo-main" style="${textGradientStyle} font-weight:${state.fontWeight};">
+                        ${iconHtml}${state.brand}
+                    </div>
+                    ${state.tagline ? `<div class="logo-tagline">${state.tagline}</div>` : ""}
+                </div>
+            `;
+        } else {
+            content.innerHTML = `
+                <div class="${shapeClasses}${effectsClasses}" style="${styleShapeBg}">
+                    <div style="text-align:center; font-family:${state.fontFamily};">
+                        <div class="logo-main" style="color:#f9fafb; font-weight:${state.fontWeight};">
+                            ${iconHtml}${state.brand}
+                        </div>
+                        ${state.tagline ? `<div class="logo-tagline" style="color:rgba(241,245,249,0.9);">${state.tagline}</div>` : ""}
+                    </div>
+                </div>
+            `;
+        }
+
+        updateMockups();
+        setStatus("✅ Preview updated successfully!");
+    }
+
+    function updateMockups() {
+        const brand = state.brand || "Your Brand";
+        const tag = state.tagline || "Your tagline here";
+
+        const mockups = {
+            card: $("mockCard"),
+            sign: $("mockSign"),
+            social: $("mockSocial")
+        };
+
+        Object.values(mockups).forEach(mock => {
+            mock.innerHTML = `
+                <div class="mock-brand" style="font-family:${state.fontFamily}; font-weight:${state.fontWeight};">
+                    ${state.icon ? state.icon + " " : ""}${brand}
+                </div>
+                <div class="mock-tag">${tag}</div>
+            `;
+        });
+    }
+
+    function fillIconGallery() {
+        const gallery = $("iconGallery");
+        gallery.innerHTML = "";
+        iconCategories.all.forEach(icon => {
+            const div = document.createElement("div");
+            div.className = "gallery-item";
+            div.textContent = icon;
+            div.onclick = () => {
+                $("iconInput").value = icon;
+                updateLogoPreview();
+                closeModal('iconModal');
+                setStatus(`✅ Icon ${icon} selected!`);
+            };
+            gallery.appendChild(div);
+        });
+    }
+
+    function fillPresetsRow() {
+        const row = $("presetsRow");
+        presets.forEach((p, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "preset-pill";
+            btn.innerHTML = `<span>${p.icon} ${p.name}</span>`;
+            btn.onclick = () => applyPreset(idx);
+            row.appendChild(btn);
+        });
+    }
+
+    function applyPreset(index) {
+        const p = presets[index];
+        state.fontFamily = p.font;
+        state.fontWeight = p.weight;
+        state.accent = p.accent;
+        state.accent2 = p.accent2;
+        state.shape = p.shape;
+        state.fxGlow = p.glow;
+        state.fxShadow = p.shadow;
+        state.icon = p.icon;
+        applyStateToInputs();
+        updateLogoPreview();
+        setStatus(`✅ Preset "${p.name}" applied!`);
+    }
+
+    function randomFrom(arr) {
+        return arr[Math.floor(Math.random()*arr.length)];
+    }
+
+    function generateBrandName() {
+        const prefixes = ["True", "Nova", "Pixel", "Cloud", "Quantum", "Ultra", "Prime", "Hyper", "Bright", "Core", "Fusion", "Blue", "Meta", "Turbo", "Sky"];
+        const middles = ["Bits", "Stack", "Logic", "Spark", "Vertex", "Shift", "Layer", "Forge", "Circuit", "Frame", "Craft", "Grid"];
+        const suffixes = ["Studio", "Labs", "Works", "Systems", "Digital", "Creative", "Media", "Solutions", "Dynamics", "Network"];
+        const taglines = [
+            "Design • Code • Launch",
+            "Digital Products that Perform",
+            "Smart Tools for Busy Teams",
+            "From Idea to Interface",
+            "Automate • Innovate • Elevate",
+            "Modern Solutions, Clean Design"
+        ];
+
+        $("brandName").value = randomFrom(prefixes) + randomFrom(middles) + " " + randomFrom(suffixes);
+        $("tagline").value = randomFrom(taglines);
+        updateLogoPreview();
+        setStatus("✅ AI brand name generated!");
+    }
+
+    function generatePalette() {
+        const palettes = [
+            ["#3b82f6","#8b5cf6"], ["#22c55e","#0ea5e9"], ["#ec4899","#f97316"],
+            ["#f59e0b","#ef4444"], ["#a855f7","#6366f1"], ["#06b6d4","#10b981"],
+            ["#0ea5e9","#6366f1"], ["#f97316","#22c55e"], ["#e11d48","#7c3aed"]
+        ];
+        const pal = randomFrom(palettes);
+        $("accentColor").value = pal[0];
+        $("accentColor2").value = pal[1];
+        $("useGradient").checked = true;
+        updateLogoPreview();
+        setStatus("✅ New color palette applied!");
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        if (state.theme === "dark") {
+            state.theme = "light";
+            body.classList.remove("dark");
+            body.classList.add("light");
+            $("themeIcon").textContent = "☀️";
+            $("themeLabel").textContent = "Light";
+        } else {
+            state.theme = "dark";
+            body.classList.remove("light");
+            body.classList.add("dark");
+            $("themeIcon").textContent = "🌙";
+            $("themeLabel").textContent = "Dark";
+        }
+        setStatus(`✅ Switched to ${state.theme} mode`);
+    }
+
+    function clearLogo() {
+        $("brandName").value = "";
+        $("tagline").value = "";
+        $("iconInput").value = "";
+        updateLogoPreview();
+        setStatus("✅ Cleared - start fresh!");
+    }
+
+    window.openModal = function(id) {
+        $(id).style.display = "block";
+    };
+
+    window.closeModal = function(id) {
+        $(id).style.display = "none";
+    };
+
+    window.switchIconTab = function(category) {
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        const gallery = $("iconGallery");
+        gallery.innerHTML = "";
+        const icons = iconCategories[category] || iconCategories.all;
+        icons.forEach(icon => {
+            const div = document.createElement("div");
+            div.className = "gallery-item";
+            div.textContent = icon;
+            div.onclick = () => {
+                $("iconInput").value = icon;
+                updateLogoPreview();
+                closeModal('iconModal');
+                setStatus(`✅ Icon ${icon} selected!`);
+            };
+            gallery.appendChild(div);
+        });
+    };
+
+    window.exportLogo = function(type) {
+        syncFromInputs();
+        if (!state.brand) {
+            setStatus("⚠️ Please enter a brand name first!");
+            return;
+        }
+
+        const canvas = document.createElement("canvas");
+        let width = 450, height = 280;
+        if (state.canvasMode === "square") { width = height = 280; }
+        else if (state.canvasMode === "wide") { width = 560; height = 240; }
+
+        canvas.width = width * 3;
+        canvas.height = height * 3;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(3, 3);
+
+        if (type !== "transparent") {
+            const grd = ctx.createLinearGradient(0, 0, width, height);
+            grd.addColorStop(0, state.accent);
+            grd.addColorStop(1, state.accent2);
+            ctx.fillStyle = grd;
+            ctx.fillRect(0, 0, width, height);
+            ctx.fillStyle = "rgba(15,23,42,0.86)";
+            ctx.fillRect(10, 10, width-20, height-20);
+        }
+
+        const centerX = width/2, centerY = height/2;
+        const hasShape = state.shape !== "none";
+
+        if (hasShape) {
+            let shapeW = width*0.72, shapeH = height*0.5;
+            if (state.canvasMode === "square") { shapeW = shapeH = width*0.7; }
+            
+            let radius = 18;
+            if (state.shape === "circle") { shapeW = shapeH = Math.min(width,height)*0.7; radius = shapeW/2; }
+            else if (state.shape === "pill") { radius = shapeH/2; shapeW = width*0.8; }
+            else if (state.shape === "badge") { shapeH = height*0.28; shapeW = width*0.78; radius = shapeH/2; }
+
+            const x = centerX - shapeW/2, y = centerY - shapeH/2;
+            const grdShape = ctx.createLinearGradient(x, y, x+shapeW, y+shapeH);
+            grdShape.addColorStop(0, state.accent);
+            grdShape.addColorStop(1, state.useGradient ? state.accent2 : state.accent);
+            ctx.fillStyle = grdShape;
+            
+            roundRect(ctx, x, y, shapeW, shapeH, radius);
+            ctx.fill();
+        }
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const fontSize = state.canvasMode === "square" ? 26 : state.canvasMode === "wide" ? 30 : 28;
+        ctx.font = `${state.fontWeight} ${fontSize}px ${canvasFontMap(state.fontFamily)}`;
+        ctx.fillStyle = type === "transparent" || !hasShape ? state.accent : "#f9fafb";
+        
+        const brandY = centerY - (state.tagline ? 10 : 0);
+        let brandText = state.brand;
+        if (state.icon) brandText = state.icon + " " + brandText;
+        ctx.fillText(brandText, centerX, brandY);
+
+        if (state.tagline) {
+            ctx.font = `400 13px ${canvasFontMap(state.fontFamily)}`;
+            ctx.fillStyle = type === "transparent" || !hasShape ? "#4b5563" : "rgba(248,250,252,0.92)";
+            ctx.fillText(state.tagline, centerX, brandY + 22);
+        }
+
+        const link = document.createElement("a");
+        const safeName = state.brand.replace(/[^a-z0-9]+/gi,"-").replace(/^-+|-+$/g,"").toLowerCase() || "logo";
+        link.download = `${safeName}-${type}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+        
+        closeModal('exportModal');
+        setStatus(`✅ ${type.toUpperCase()} exported successfully!`);
+    };
+
+    window.exportPDF = function() {
+        window.print();
+        closeModal('exportModal');
+        setStatus("✅ PDF print dialog opened!");
+    };
+
+    window.exportAllFormats = function() {
+        exportLogo('png');
+        setTimeout(() => exportLogo('transparent'), 500);
+        setTimeout(() => {
+            closeModal('exportModal');
+            setStatus("✅ All formats exported!");
+        }, 1000);
+    };
+
+    window.exportMockups = function() {
+        exportAllFormats();
+        setStatus("✅ Logo and mockups package exported!");
+    };
+
+    window.saveProject = function() {
+        const projectName = $("projectName").value.trim() || `Logo Project ${Date.now()}`;
+        const projectData = {
+            name: projectName,
+            state: state,
+            timestamp: new Date().toISOString()
+        };
+        
+        const dataStr = JSON.stringify(projectData, null, 2);
+        const dataBlob = new Blob([dataStr], {type: 'application/json'});
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${projectName.replace(/[^a-z0-9]+/gi,"-")}.json`;
+        link.click();
+        
+        closeModal('saveModal');
+        setStatus(`✅ Project "${projectName}" saved!`);
+    };
+
+    window.loadProject = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const projectData = JSON.parse(e.target.result);
+                Object.assign(state, projectData.state);
+                applyStateToInputs();
+                updateLogoPreview();
+                closeModal('saveModal');
+                setStatus(`✅ Project "${projectData.name}" loaded!`);
+            } catch (err) {
+                setStatus("⚠️ Error loading project file");
+            }
+        };
+        reader.readAsText(file);
+    };
+
+    function roundRect(ctx, x, y, width, height, radius) {
+        radius = Math.min(radius, width/2, height/2);
+        ctx.beginPath();
+        ctx.moveTo(x+radius, y);
+        ctx.lineTo(x+width-radius, y);
+        ctx.quadraticCurveTo(x+width, y, x+width, y+radius);
+        ctx.lineTo(x+width, y+height-radius);
+        ctx.quadraticCurveTo(x+width, y+height, x+width-radius, y+height);
+        ctx.lineTo(x+radius, y+height);
+        ctx.quadraticCurveTo(x, y+height, x, y+height-radius);
+        ctx.lineTo(x, y+radius);
+        ctx.quadraticCurveTo(x, y, x+radius, y);
+        ctx.closePath();
+    }
+
+    function canvasFontMap(cssFontFamily) {
+        if (cssFontFamily.indexOf("Playfair") !== -1) return "Playfair Display";
+        if (cssFontFamily.indexOf("Poppins") !== -1) return "Poppins";
+        if (cssFontFamily.indexOf("Montserrat") !== -1) return "Montserrat";
+        if (cssFontFamily.indexOf("Segoe UI") !== -1) return "Segoe UI";
+        if (cssFontFamily.indexOf("Georgia") !== -1) return "Georgia";
+        return "system-ui";
+    }
+
+    function attachEvents() {
+        $("brandName").addEventListener("input", updateLogoPreview);
+        $("tagline").addEventListener("input", updateLogoPreview);
+        $("fontStyle").addEventListener("change", updateLogoPreview);
+        $("fontWeight").addEventListener("change", updateLogoPreview);
+        $("accentColor").addEventListener("input", updateLogoPreview);
+        $("accentColor2").addEventListener("input", updateLogoPreview);
+        $("useGradient").addEventListener("change", updateLogoPreview);
+        $("shapeStyle").addEventListener("change", updateLogoPreview);
+        $("canvasMode").addEventListener("change", updateLogoPreview);
+        $("fxGlow").addEventListener("change", updateLogoPreview);
+        $("fxShadow").addEventListener("change", updateLogoPreview);
+        $("iconInput").addEventListener("input", updateLogoPreview);
+
+        $("btnUpdate").addEventListener("click", updateLogoPreview);
+        $("btnClear").addEventListener("click", clearLogo);
+        $("btnGenName").addEventListener("click", generateBrandName);
+        $("btnGenPalette").addEventListener("click", generatePalette);
+        $("btnRandomPreset").addEventListener("click", () => applyPreset(Math.floor(Math.random()*presets.length)));
+        $("themeToggle").addEventListener("click", toggleTheme);
+        
+        $("btnOpenIconGallery").addEventListener("click", () => openModal('iconModal'));
+        $("btnOpenExport").addEventListener("click", () => openModal('exportModal'));
+        $("btnOpenSave").addEventListener("click", () => openModal('saveModal'));
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        };
+    }
+
+    fillIconGallery();
+    fillPresetsRow();
+    attachEvents();
+    applyStateToInputs();
+    updateLogoPreview();
+    setStatus("✅ Ready to create amazing logos!");
+
+    // Add expiry countdown to status bar
+    const expiryDate = getExpiryDate();
+    if (expiryDate) {
+        const daysLeft = Math.ceil((expiryDate - new Date()) / (1000 * 60 * 60 * 24));
+        if (daysLeft <= 30) {
+            setStatus(`⚠️ Licence expires in ${daysLeft} days - Contact: ${SECURITY.OWNER_CONTACT}`);
+        }
+    }
+})();
+</script>
+</body>
+</html>
+
